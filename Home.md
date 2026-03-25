@@ -3,9 +3,33 @@
 ## 핵심 기능
 ### 👨‍💻 User <위치 기반 주변 병원 검색, 대기 현황 조회, 비교 및 원격 예약 서비스>
 1. 로그인
- - token 로그인
+- 인증 및 인가 (Authentication & Security)
 
- - social 로그인 (kakao OAuth) : 
+인증 및 인가 (Authentication & Security)
+무상태(Stateless) JWT 및 안전한 쿠키(Secure Cookie) 설계
+
+적용 기술: Spring Security, JWT, Cookie
+
+성과: 세션을 배제하여 서버 확장성(Scale-out)을 확보하고, JWT를 HttpOnly, Secure, SameSite=None 속성의 쿠키로 발급해 클라이언트 자바스크립트를 통한 XSS 공격을 원천 차단했습니다.
+
+세션리스(Session-less) OAuth 2.0 소셜 로그인
+
+적용 기술: Spring Security OAuth2, AES256
+
+성과: 소셜/일반 유저의 구조를 일원화하고, 기존 OAuth 인증 과정에서 발생하는 세션 의존성을 극복하기 위해 인증 상태를 AES256으로 암호화하여 쿠키에 임시 저장하는 커스텀 로직을 구현해 완전한 무상태 흐름을 유지했습니다.
+
+매직 링크 기반 이메일 인증 (UUID)
+
+적용 기술: JavaMailSender, UUID
+
+성과: 가입 시 비활성 상태(enable=false)를 부여하고 UUID 링크 이메일을 전송하여 악성 봇(Bot)의 접근을 방어했습니다. 직접 입력 방식의 OTP보다 클릭 한 번으로 인증되는 매끄러운 UX를 제공합니다.
+
+데이터 무결성 및 강력한 암호화
+
+적용 기술: BCrypt, @Valid
+
+성과: 입력값 정규식 검증으로 잘못된 데이터를 차단하고, 비밀번호에 BCrypt 해시(Salt)를 적용해 레인보우 테이블 공격을 방어합니다.
+
 
 
 2. 병원 선택 후 원격 대기열 접수
@@ -13,7 +37,15 @@
 
 
 3. 결제 후 예약
- - 
+
+- 결제 비즈니스 로직 (Payment Architecture)
+2-Step 교차 검증을 통한 결제 위변조 원천 차단
+
+적용 기술: PortOne 단건 조회 API
+
+성과: 프론트엔드의 결제 완료 신호와 금액 조작 위험(1원 결제 등)을 신뢰하지 않는 Server-to-Server 검증 아키텍처를 설계했습니다.
+
+프로세스: 결제 전 DB에 대기 상태(paid=false) 주문서를 선(先) 생성 ➔ 결제 후 백엔드가 직접 PG사에 결제 내역을 조회 ➔ DB의 요구 금액과 100% 일치할 때만 최종 결제 승인(paid=true) 처리하여 재무적 리스크를 완벽하게 방어했습니다.
 
 
 ### 🏥 Hospital <병원 등록, 제휴 병원 검색>
