@@ -12,7 +12,7 @@
 
 성과: 세션을 배제하여 서버 확장성(Scale-out)을 확보하고, JWT를 HttpOnly, Secure, SameSite=None 속성의 쿠키로 발급해 클라이언트 자바스크립트를 통한 XSS 공격을 원천 차단했습니다.
 
-세션리스(Session-less) OAuth 2.0 소셜 로그인
+- 세션리스(Session-less) OAuth 2.0 소셜 로그인
 
 적용 기술: Spring Security OAuth2, AES256
 
