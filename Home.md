@@ -125,18 +125,95 @@
 ### [왜 식별자를 그대로 쓰지 않고 분리했는가?]
 - **의존성 분리 및 무결성 보장**: 외부 API(카카오맵)의 ID 체계가 문자열에서 숫자로 바뀌거나 길이가 변동되는 등 외부 요인에 의해 우리 DB의 핵심 로직(대기열 번호 발급 등)이 망가지는 것을 방지해야 했습니다. 따라서 북마크나 병원 목록 로직에서 외부 ID(`kakaoPlaceId`)와 내부 ID(`idx`)를 철저히 1:1로 매핑해주는 허브 역할을 수행하여, 대기열 시스템은 철저히 내부 ID(`hospitalIdx`)에만 의존해 안전하게 트랜잭션을 처리할 수 있도록 설계했습니다.
 
-# Backend 통신
-### user 회원가입
-<img width="550" height="500" alt="user 회원가입" src="https://github.com/user-attachments/assets/a40f1b28-9f2a-4fb1-9ef3-38259d399e0d" />
+# 🚀 Backend 통신 API 명세
 
-### user 로그인
-<img width="550" height="500" alt="user 로그인" src="https://github.com/user-attachments/assets/90f3533b-a0f2-42ef-8e10-343b3ed81c13" />
+<details>
+<summary><b>1. 회원 관리 (회원가입 & 로그인)</b></summary>
+<br>
 
-### 병원 리뷰 작성
-<img width="550" height="500" alt="리뷰작성" src="https://github.com/user-attachments/assets/bd7a5b83-bad4-412e-8a0c-93f34a76bc40" />
+### 👤 User 회원가입
+사용자의 기본 정보(ID, PW, 이름 등)를 등록하여 계정을 생성합니다.
 
-### 마이페이지 가족 구성원 추가
-<img width="550" height="500" alt="마이페이지 가족 구성원 추가" src="https://github.com/user-attachments/assets/f3e45791-2b20-4790-adb3-e44edbf52dc2" />
+<img width="550" alt="user 회원가입" src="https://github.com/user-attachments/assets/a40f1b28-9f2a-4fb1-9ef3-38259d399e0d" />
+
+---
+
+### 🔑 User 로그인
+등록된 계정 정보를 검증하고 세션/토큰을 발급받아 시스템에 접속합니다.
+
+<img width="550" alt="user 로그인" src="https://github.com/user-attachments/assets/90f3533b-a0f2-42ef-8e10-343b3ed81c13" />
+
+</details>
+
+<details>
+<summary><b>2. 서비스 이용 (병원 리뷰)</b></summary>
+<br>
+
+### 🏥 병원 리뷰 작성
+이용한 병원에 대한 평점과 후기를 작성하여 DB에 저장합니다.
+
+<img width="550" alt="리뷰작성" src="https://github.com/user-attachments/assets/bd7a5b83-bad4-412e-8a0c-93f34a76bc40" />
+
+</details>
+
+<details>
+<summary><b>3. 마이페이지 (가족 관리)</b></summary>
+<br>
+
+### 👨‍👩‍👧‍👦 가족 구성원 추가
+사용자 계정에 종속된 가족 구성원 정보를 추가하여 함께 관리할 수 있도록 합니다.
+
+<img width="550" alt="마이페이지 가족 구성원 추가" src="https://github.com/user-attachments/assets/f3e45791-2b20-4790-adb3-e44edbf52dc2" />
+
+</details>
+
+<br>
+
+# 🌟 Service 기능 API 명세
+> 사용자의 편의를 위한 즐겨찾기 관리 및 병원 검색 API 통신 내역입니다.
+
+<details>
+<summary><b>1. 즐겨찾기 관리 (Bookmark)</b></summary>
+<br>
+
+### ✨ 즐겨찾기 등록
+자주 방문하는 병원을 사용자 즐겨찾기 목록에 추가합니다.
+
+<img width="550" alt="즐겨찾기 등록" src="https://github.com/user-attachments/assets/4cbbb3f4-b158-4205-9e47-57433c3cbf35" />
+
+---
+
+### 📋 즐겨찾기 목록 조회
+사용자가 등록한 모든 즐겨찾기 병원 리스트를 불러옵니다.
+
+<img width="550" alt="즐겨찾기 목록조회" src="https://github.com/user-attachments/assets/b02405ef-03b6-4551-bb26-7633750ae1ba" />
+
+---
+
+### 🔍 즐겨찾기 상세 조회
+특정 즐겨찾기 항목에 대한 세부 정보를 확인합니다.
+
+<img width="550" alt="즐겨찾기 상세조회" src="https://github.com/user-attachments/assets/9e797a1e-1c46-4f84-b994-81ffb7b5ced2" />
+
+---
+
+### 🗑️ 즐겨찾기 삭제
+등록된 즐겨찾기 항목을 목록에서 제거합니다.
+
+<img width="550" alt="즐겨찾기 삭제" src="https://github.com/user-attachments/assets/0316e788-aa50-4392-b7ae-639fa768479f" />
+
+</details>
+
+<details>
+<summary><b>2. 병원 검색 서비스 (Search)</b></summary>
+<br>
+
+### 🔍 대기 가능 제휴병원 검색
+실시간 예약 및 대기가 가능한 제휴 병원을 조건에 맞춰 검색합니다.
+
+<img width="550" alt="대기 가능 제휴병원 검색" src="https://github.com/user-attachments/assets/f7c4dc19-38b0-4b50-84ce-6716a62cc8d3" />
+
+</details>
 
 
 
