@@ -217,3 +217,5 @@
 
 
 
+성능 개선 문서
+https://www.notion.so/334e3abacce380df9446ce8a70dc2b83?source=copy_link
